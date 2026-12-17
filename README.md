@@ -1,23 +1,29 @@
 # JobTrack — Full-Stack Job Application Tracker
 
-A clean MERN stack web application to track job applications with live search, status filtering, and cloud persistence using MongoDB Atlas.
+JobTrack is a full-stack MERN web application designed to help students and job seekers track their job applications in one centralized dashboard instead of messy spreadsheets.
 
-## Tech Stack
-- **Frontend:** React (Vite), CSS
+## Features & Functionality
+- **Full CRUD:** Add, view, edit, and delete job applications.
+- **Live Search:** Search applications by company name, position, or location.
+- **Status Filtering:** Filter jobs by `Applied`, `Interview`, `Offer`, or `Rejected`.
+- **Dashboard Stats:** Real-time counts for Total, Applied, Interview, and Offer stages.
+- **Validation & Error Handling:** Backend Mongoose schema validation and user-friendly frontend error messages.
+
+## Technologies Used
+- **Frontend:** React.js (Vite), CSS3
 - **Backend:** Node.js, Express.js
 - **Database:** MongoDB Atlas (Mongoose)
+- **AI Tool:** Code0 VS Code Extension
 
-## Features
-- Add, edit, and delete job applications
-- Live search by company, position, or location
-- Filter applications by status (`Applied`, `Interview`, `Offer`, `Rejected`)
-- Summary stats cards (Total, Applied, Interview, Offers)
-
-## How to Run Locally
-
-### 1. Backend
-```bash
-cd backend
-npm install
-# Create a .env file with PORT=5000 and MONGO_URI=<your_mongodb_uri>
-npx nodemon server.js
+## Application Architecture
+```text
+JobTrack/
+├── backend/
+│   ├── models/Job.js       # Mongoose schema & validation
+│   ├── routes/jobs.js      # REST API routes (GET, POST, PUT, DELETE)
+│   ├── server.js           # Express server & MongoDB connection
+│   └── .env                # Environment variables (excluded via .gitignore)
+└── frontend/
+    └── src/
+        ├── App.jsx         # Main React component, forms, filters & API calls
+        └── App.css         # Responsive dashboard styling

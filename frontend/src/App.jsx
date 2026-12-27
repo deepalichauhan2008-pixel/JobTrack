@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react';
 import './App.css';
 
-const API_URL = 'http://localhost:5000/api/jobs';
+const API_BASE = (
+  import.meta.env.VITE_API_URL || 'https://jobtrack-backend-63pl.onrender.com'
+).replace(/\/+$/, '');
+const API_URL = `${API_BASE}/api/jobs`;
 
 const INITIAL_FORM = {
   company: '',
